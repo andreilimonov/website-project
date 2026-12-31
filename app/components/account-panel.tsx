@@ -1,10 +1,51 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+
 type User = { name: string; email: string; phone?: string; address?: string };
-const fallback: User = { name: "Imię Nazwisko", email: "imie_uzytkownika@gmail.com", phone: "+48 111 111 111", address: "Miasto, Ulica, kod pocztowy" };
+const fallback: User = { name: "", email: "imie_uzytkownika@gmail.com", phone: "", address: "Miasto, Ulica, kod pocztowy" };
+
 export default function AccountPanel() {
   const [user, setUser] = useState(fallback);
-  useEffect(() => { const saved = localStorage.getItem("ferragosto-user"); if (saved) setUser({ ...fallback, ...JSON.parse(saved) as Partial<User> }); }, []);
-  return <><h1 className="display">{user.name}</h1><div className="account-grid"><div>Imię Nazwisko:</div><div>{user.name}</div><div>Email:</div><div>{user.email}</div><div>Numer telefonu:</div><div>{user.phone || fallback.phone}</div><div>Adres:</div><div>{user.address || fallback.address}</div></div><p><Link className="primary-button" href="/zamowienia">Moje zamówienia</Link></p><p><Link href="/konto/edycja">Edytuj konto</Link></p><p><Link href="/logowanie">Wyloguj</Link></p></>;
+  const [saved, setSaved] = useState(false);
+
+  useEffect(() => {
+    const stored = localStorage.getItem("ferragosto-user");
+    if (!stored) return;
+    const parsed = JSON.parse(stored) as Partial<User>;
+    setUser({
+      ...fallback,
+      ...parsed,
+      name: parsed.name === "Imię Nazwisko" ? "" : parsed.name || "",
+      phone: parsed.phone === "+48 111 111 111" ? "" : parsed.phone || "",
+    });
+  }, []);
+
+  function save(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const existing = JSON.parse(localStorage.getItem("ferragosto-user") || "{}");
+    localStorage.setItem("ferragosto-user", JSON.stringify({ ...existing, ...user }));
+    setSaved(true);
+  }
+
+  return <>
+    <h1 className="display">{user.name || "Imię Nazwisko"}</h1>
+    <form className="account-form" onSubmit={save}>
+      <div className="account-grid">
+        <label htmlFor="account-name">Imię Nazwisko:</label>
+        <div><input id="account-name" className="account-input" name="name" autoComplete="name" placeholder="Wpisz imię i nazwisko" value={user.name} onChange={(event) => { setUser({ ...user, name: event.target.value }); setSaved(false); }} /></div>
+        <div>Email:</div><div>{user.email}</div>
+        <label htmlFor="account-phone">Numer telefonu:</label>
+        <div><input id="account-phone" className="account-input" name="phone" type="tel" autoComplete="tel" placeholder="+48 000 000 000" value={user.phone || ""} onChange={(event) => { setUser({ ...user, phone: event.target.value }); setSaved(false); }} /></div>
+        <div>Adres:</div><div>{user.address || fallback.address}</div>
+      </div>
+      <div className="account-actions">
+        <button className="primary-button" type="submit">Zapisz dane</button>
+        {saved && <span className="account-saved" role="status">Zapisano</span>}
+        <Link className="account-action-link" href="/zamowienia">Moje zamówienia</Link>
+        <Link className="account-action-link" href="/konto/edycja">Edytuj konto</Link>
+        <Link className="account-action-link" href="/logowanie">Wyloguj</Link>
+      </div>
+    </form>
+  </>;
 }
