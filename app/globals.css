@@ -70,6 +70,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .compact-header .compact-actions { justify-self: end; display: flex; align-items: center; gap: 34px; }
 .compact-header .compact-actions a { display: flex; flex-direction: column; align-items: center; font-size: 20px; }
 .compact-header .compact-actions svg { width: 60px; height: 60px; }
+.compact-title-side { justify-self: end; display: flex; align-items: center; gap: 16px; }
+.language-switcher { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 70px; min-height: 42px; padding: 5px 9px; border: 1.5px solid var(--brown); border-radius: 12px; background: #fff; color: var(--deep-brown); font-size: 15px; font-weight: 700; }
+.language-switcher span { font-size: 17px; line-height: 1; }
+.language-switcher select { padding: 2px; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.language-switcher:focus-within { outline: 2px solid var(--brown); outline-offset: 3px; }
+.header-actions > .language-switcher { align-self: center; margin-top: 24px; }
+.product-header > .language-switcher { position: absolute; right: 4%; }
+.menu-page > .language-switcher { position: absolute; top: 34px; right: 6%; }
 
 .product-detail { display: grid; grid-template-columns: 379px minmax(0, 1fr); gap: 36px; padding: 28px 22px 0; }
 .product-cover { width: 379px; height: 593px; object-fit: cover; border-radius: 40px; box-shadow: 0 4px 15px #00000080; }
@@ -118,7 +126,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .cart-summary strong { font-family: var(--font-display), Impact, sans-serif; font-size: 72px; font-weight: 400; }
 .cart-footer { display: flex; justify-content: center; padding: 25px 20px 55px; }
 
-.menu-page { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 120px 6% 40px; }
+.menu-page { position: relative; min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 120px 6% 40px; }
 .menu-home { position: absolute; top: 42px; left: 42px; display: flex; align-items: center; flex-direction: column; font-size: 20px; }
 .menu-home span { position: relative; left: 45px; white-space: nowrap; }
 .menu-home svg { width: 80px; height: 70px; }
@@ -171,6 +179,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .header-actions { right: 3%; top: 35px; gap: 6px; }
   .header-icon-link, .header-icon-link.account { min-width: 74px; font-size: 18px; }
   .header-icon-link svg, .header-icon-link.account svg { width: 50px; height: 50px; }
+  .header-actions > .language-switcher { margin-top: 8px; }
+  .compact-title-side { gap: 8px; }
+  .compact-title-side .language-switcher { min-width: 62px; min-height: 36px; }
   .product-grid { gap: 16px; }
   .product-card { min-height: 480px; }
   .about-copy { font-size: 28px; }
@@ -194,6 +205,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .header-actions { top: 26px; right: 8px; gap: 0; }
   .header-icon-link, .header-icon-link.account { min-width: 47px; font-size: 11px; }
   .header-icon-link svg, .header-icon-link.account svg { width: 34px; height: 34px; }
+  .header-actions > .language-switcher { min-width: 46px; min-height: 32px; margin-top: 2px; padding: 3px 4px; font-size: 11px; }
+  .header-actions > .language-switcher span { display: none; }
   .home-hero { padding-top: 22px; }
   .home-section-title, .about-title { font-size: 68px; }
   .product-grid { grid-template-columns: 1fr; gap: 4px; }
@@ -223,6 +236,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .compact-title { font-size: 42px; }
   .compact-header .compact-actions { gap: 8px; }
   .compact-header .compact-actions a { font-size: 10px; }
+  .compact-header .compact-actions .language-switcher { min-width: 46px; min-height: 30px; padding: 3px 4px; font-size: 11px; }
+  .compact-header .compact-actions .language-switcher span { display: none; }
   .compact-header .compact-actions svg { width: 35px; height: 35px; }
   .product-detail { display: block; padding: 20px 16px 0; }
   .product-cover { display: block; width: min(78vw, 340px); margin: 0 auto 22px; }
@@ -251,6 +266,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .cart-footer { padding-bottom: 28px; }
   .menu-page { display: block; padding: 105px 24px 40px; }
   .menu-home { top: 18px; left: 18px; font-size: 12px; }
+  .menu-page > .language-switcher { top: 18px; right: 18px; }
   .menu-home span { left: 0; }
   .menu-home svg { width: 48px; height: 42px; }
   .menu-links { gap: 18px; margin-top: 15px; }
