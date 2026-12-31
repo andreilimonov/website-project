@@ -49,9 +49,7 @@ export default function Home() {
 
     <section className="about-section site-width" id="o-nas">
       <h2 className="about-title display">{t("O NAS")}</h2>
-      <img className="about-photo-one" src="/figma/about-1.png" alt={t("Rodzinny zespół Ferragosto Caffè")} />
       <p className="about-copy about-intro">{t("Jesteśmy ojcem i synem, którzy zaczynali w parkach Warszawy, parząc kawę w naszych mobilnych kawiarniach na rowerze i obserwując, jak jedna filiżanka potrafi odmienić czyjś dzień. Z czasem poczuliśmy, że chcemy nie tylko przygotowywać kawę, ale też kształtować jej charakter.")}</p>
-      <img className="about-photo-two" src="/figma/about-2.png" alt={t("Kawa specialty Ferragosto Caffè")} />
       <p className="about-copy about-copy-middle">{t("Pracujemy wyłącznie z ziarnem klasy speciality — takim, które naturalnie niesie w sobie słodycz, czystość i głębię. Podczas wypalania staramy się wydobyć pełne bogactwo smaku: intensywność, niuanse i tę iskrę, do której ludzie chętnie wracają.")}</p>
       <p className="about-copy about-copy-last">{t("Nasza kawa to energia miasta, rodzinne zaangażowanie i pragnienie, by smak był naprawdę żywy.")}</p>
     </section>
