@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { useLocale } from "../locale";
 
 type ValidatableField = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
@@ -27,6 +28,7 @@ function getPolishMessage(field: ValidatableField) {
 }
 
 export function PolishValidationMessages() {
+  const { t } = useLocale();
   useEffect(() => {
     function handleInvalid(event: Event) {
       const field = event.target;
@@ -35,7 +37,7 @@ export function PolishValidationMessages() {
         field instanceof HTMLSelectElement ||
         field instanceof HTMLTextAreaElement
       ) {
-        field.setCustomValidity(getPolishMessage(field));
+        field.setCustomValidity(t(getPolishMessage(field)));
       }
     }
 
@@ -58,7 +60,7 @@ export function PolishValidationMessages() {
       document.removeEventListener("input", clearCustomMessage, true);
       document.removeEventListener("change", clearCustomMessage, true);
     };
-  }, []);
+  }, [t]);
 
   return null;
 }
