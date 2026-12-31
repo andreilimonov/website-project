@@ -20,7 +20,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .home-header { height: 284px; position: relative; z-index: 5; background: #fff; box-shadow: 0 4px 10px #00000030; }
 .home-header-inner { height: 100%; max-width: 1733px; margin: auto; position: relative; }
-.home-left-actions { position: absolute; left: 3.75%; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 16px; }
+.home-left-actions { position: absolute; left: 3.75%; top: 50%; transform: translateY(-50%); display: flex; align-items: flex-start; gap: 16px; }
 .burger-link { display: block; width: 128px; color: #000; text-align: center; }
 .burger-mark { width: 84px; height: 39px; display: flex; flex-direction: column; justify-content: space-between; margin: 0 auto 10px; }
 .burger-mark span { display: block; height: 6px; border-radius: 20px; background: #000; }
@@ -173,6 +173,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .home-header .brand-name { width: 80.7px; height: 24.2px; }
   .home-header .brand-caffe { width: 48.9px; height: 11.6px; }
   .home-left-actions { left: 3%; gap: 12px; }
+  .home-left-actions > .language-switcher { transform: translateY(-4px); }
   .burger-link { width: 72px; }
   .burger-mark { width: 52px; height: 27px; margin-bottom: 7px; }
   .burger-mark span { height: 4px; }
@@ -199,6 +200,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .home-header .brand-name { width: 53.8px; height: 16.1px; }
   .home-header .brand-caffe { width: 32.6px; height: 7.7px; }
   .home-left-actions { left: 12px; gap: 6px; }
+  .home-left-actions > .language-switcher { transform: translateY(-7px); }
   .burger-link { width: 56px; }
   .burger-mark { width: 42px; height: 22px; margin-bottom: 4px; }
   .burger-mark span { height: 4px; }
