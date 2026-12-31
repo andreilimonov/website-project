@@ -8,6 +8,8 @@ const english: Record<string, string> = {
   "Strona główna": "Home",
   "Wróć na stronę główną": "Back to home",
   "Wybierz język": "Choose language",
+  "Polski": "Polish",
+  "Angielski": "English",
   "ZŁ": "PLN",
   "Otwórz menu": "Open menu",
   "Menu": "Menu",
