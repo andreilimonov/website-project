@@ -21,6 +21,16 @@ export const coffees: Coffee[] = [
     longDescription: "Guatemala Antigua to klasyczna kawa pochodząca z jednego z najbardziej prestiżowych regionów uprawy kawy w Gwatemali. Uprawiana na wysokości 1500–1700 m n.p.m. na żyznych glebach wulkanicznych, charakteryzuje się wyjątkową głębią smaku i doskonałą równowagą. W filiżance dominują nuty gorzkiej czekolady, karmelu, pomarańczy oraz orzecha laskowego. Kawa ma aksamitne body, wyraźną słodycz i długi, przyjemny finisz, dzięki czemu doskonale sprawdza się zarówno w espresso, jak i w metodach alternatywnych.",
   },
   {
+    slug: "colombia-excelso",
+    name: "Colombia Excelso",
+    image: "/figma/colombia-excelso.svg",
+    prices: { 250: 38, 500: 72, 1000: 138 },
+    region: "Kolumbia",
+    notes: "czekolada, karmel, czerwone jabłko",
+    description: "Zbalansowana kawa o nutach czekolady, karmelu i czerwonego jabłka, z łagodną kwasowością i słodkim finiszem.",
+    longDescription: "Colombia Excelso to zbalansowana kawa o przyjemnej słodyczy karmelu i czekolady, uzupełnionej nutą czerwonego jabłka. Ma łagodną kwasowość i pełne body. Sprawdzi się w espresso, kawiarce oraz metodach przelewowych.",
+  },
+  {
     slug: "ethiopia-djimmah",
     name: "Ethiopia Djimmah",
     image: "/figma/ethiopia.png",
@@ -40,16 +50,7 @@ export const coffees: Coffee[] = [
     description: "Pełna i słodka kawa o niskiej kwasowości, idealna na co dzień.",
     longDescription: "Brazil Santos to zbalansowana kawa o przyjemnej, czekoladowo-orzechowej słodyczy. Niska kwasowość i pełne body sprawiają, że doskonale nadaje się do espresso, kawiarki i ekspresu ciśnieniowego. To uniwersalny wybór na każdą porę dnia.",
   },
-  {
-    slug: "colombia-excelso",
-    name: "Colombia Excelso",
-    image: "/figma/colombia-excelso.svg",
-    prices: { 250: 38, 500: 72, 1000: 138 },
-    region: "Kolumbia",
-    notes: "czekolada, karmel, czerwone jabłko",
-    description: "Zbalansowana kawa o nutach czekolady, karmelu i czerwonego jabłka, z łagodną kwasowością i słodkim finiszem.",
-    longDescription: "Colombia Excelso to zbalansowana kawa o przyjemnej słodyczy karmelu i czekolady, uzupełnionej nutą czerwonego jabłka. Ma łagodną kwasowość i pełne body. Sprawdzi się w espresso, kawiarce oraz metodach przelewowych.",
-  },
+
 ];
 
 export function findCoffee(slug: string) {
