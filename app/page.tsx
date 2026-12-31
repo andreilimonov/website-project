@@ -1,5 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import { UiIcon } from "./components/ui-icon";
+import { LanguageSwitcher } from "./components/language-switcher";
+import { useLocale } from "./locale";
 
 const coffees = [
   { name: "Guatemala Antigua", slug: "guatemala-antigua", image: "/figma/guatemala.png" },
@@ -16,22 +20,24 @@ function Brand() {
 }
 
 export default function Home() {
+  const { t } = useLocale();
   return <main>
     <header className="home-header">
       <div className="home-header-inner">
-        <Link className="burger-link" href="/menu" aria-label="Otwórz menu">
-          <span className="burger-mark"><span /><span /><span /></span><span>Menu</span>
+        <Link className="burger-link" href="/menu" aria-label={t("Otwórz menu")}>
+          <span className="burger-mark"><span /><span /><span /></span><span>{t("Menu")}</span>
         </Link>
         <Brand />
         <div className="header-actions">
-          <Link className="header-icon-link" href="/koszyk"><UiIcon name="basket" /><span>Koszyk</span></Link>
-          <Link className="header-icon-link account" href="/konto"><UiIcon name="account" /><span>Moje konto</span></Link>
+          <Link className="header-icon-link" href="/koszyk"><UiIcon name="basket" /><span>{t("Koszyk")}</span></Link>
+          <LanguageSwitcher />
+          <Link className="header-icon-link account" href="/konto"><UiIcon name="account" /><span>{t("Moje konto")}</span></Link>
         </div>
       </div>
     </header>
 
     <section className="home-hero site-width" id="kawa">
-      <h1 className="home-section-title display">KAWA</h1>
+      <h1 className="home-section-title display">{t("KAWA")}</h1>
       <div className="product-grid">
         {coffees.map((coffee) => <Link className="product-card" key={coffee.slug} href={"/kawa/" + coffee.slug} aria-label={coffee.name}>
           <img src={coffee.image} alt={coffee.name} />
@@ -40,17 +46,17 @@ export default function Home() {
     </section>
 
     <section className="about-section site-width" id="o-nas">
-      <h2 className="about-title display">O NAS</h2>
-      <img className="about-photo-one" src="/figma/about-1.png" alt="Rodzinny zespół Ferragosto Caffè" />
-      <p className="about-copy about-intro">Jesteśmy ojcem i synem, którzy zaczynali w parkach Warszawy, parząc kawę w naszych mobilnych kawiarniach na rowerze i obserwując, jak jedna filiżanka potrafi odmienić czyjś dzień. Z czasem poczuliśmy, że chcemy nie tylko przygotowywać kawę, ale też kształtować jej charakter.</p>
-      <img className="about-photo-two" src="/figma/about-2.png" alt="Kawa specialty Ferragosto Caffè" />
-      <p className="about-copy about-copy-middle">Pracujemy wyłącznie z ziarnem klasy speciality — takim, które naturalnie niesie w sobie słodycz, czystość i głębię. Podczas wypalania staramy się wydobyć pełne bogactwo smaku: intensywność, niuanse i tę iskrę, do której ludzie chętnie wracają.</p>
-      <p className="about-copy about-copy-last">Nasza kawa to energia miasta, rodzinne zaangażowanie i pragnienie, by smak był naprawdę żywy.</p>
+      <h2 className="about-title display">{t("O NAS")}</h2>
+      <img className="about-photo-one" src="/figma/about-1.png" alt={t("Rodzinny zespół Ferragosto Caffè")} />
+      <p className="about-copy about-intro">{t("Jesteśmy ojcem i synem, którzy zaczynali w parkach Warszawy, parząc kawę w naszych mobilnych kawiarniach na rowerze i obserwując, jak jedna filiżanka potrafi odmienić czyjś dzień. Z czasem poczuliśmy, że chcemy nie tylko przygotowywać kawę, ale też kształtować jej charakter.")}</p>
+      <img className="about-photo-two" src="/figma/about-2.png" alt={t("Kawa specialty Ferragosto Caffè")} />
+      <p className="about-copy about-copy-middle">{t("Pracujemy wyłącznie z ziarnem klasy speciality — takim, które naturalnie niesie w sobie słodycz, czystość i głębię. Podczas wypalania staramy się wydobyć pełne bogactwo smaku: intensywność, niuanse i tę iskrę, do której ludzie chętnie wracają.")}</p>
+      <p className="about-copy about-copy-last">{t("Nasza kawa to energia miasta, rodzinne zaangażowanie i pragnienie, by smak był naprawdę żywy.")}</p>
     </section>
 
     <section className="contact-section site-width" id="kontakt">
-      <h2 className="home-section-title display contact-title">KONTAKT</h2>
-      <p className="contact-row">Numer telefonu: <a href="tel:+48575263312">+48 575 263 312</a></p>
+      <h2 className="home-section-title display contact-title">{t("KONTAKT")}</h2>
+      <p className="contact-row">{t("Numer telefonu: ")}<a href="tel:+48575263312">+48 575 263 312</a></p>
       <p className="contact-row">Email: <a href="mailto:ferragostocaffe@gmail.com">ferragostocaffe@gmail.com</a></p>
       <div className="social-links">
         <a className="social-link" href="https://www.instagram.com/ferragostocaffe/" target="_blank" rel="noreferrer"><span className="social-symbol">◎</span>instagram</a>
