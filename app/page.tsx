@@ -24,12 +24,14 @@ export default function Home() {
   return <main>
     <header className="home-header">
       <div className="home-header-inner">
-        <Link className="burger-link" href="/menu" aria-label={t("Otwórz menu")}>
-          <span className="burger-mark"><span /><span /><span /></span><span>{t("Menu")}</span>
-        </Link>
+        <div className="home-left-actions">
+          <Link className="burger-link" href="/menu" aria-label={t("Otwórz menu")}>
+            <span className="burger-mark"><span /><span /><span /></span><span>{t("Menu")}</span>
+          </Link>
+          <LanguageSwitcher />
+        </div>
         <Brand />
         <div className="header-actions">
-          <LanguageSwitcher />
           <Link className="header-icon-link" href="/koszyk"><UiIcon name="basket" /><span>{t("Koszyk")}</span></Link>
           <Link className="header-icon-link account" href="/konto"><UiIcon name="account" /><span>{t("Moje konto")}</span></Link>
         </div>
