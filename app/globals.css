@@ -20,7 +20,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .home-header { height: 284px; position: relative; z-index: 5; background: #fff; box-shadow: 0 4px 10px #00000030; }
 .home-header-inner { height: 100%; max-width: 1733px; margin: auto; position: relative; }
-.burger-link { position: absolute; left: 3.75%; top: 50%; transform: translateY(-50%); width: 128px; color: #000; text-align: center; }
+.home-left-actions { position: absolute; left: 3.75%; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 16px; }
+.burger-link { display: block; width: 128px; color: #000; text-align: center; }
 .burger-mark { width: 84px; height: 39px; display: flex; flex-direction: column; justify-content: space-between; margin: 0 auto 10px; }
 .burger-mark span { display: block; height: 6px; border-radius: 20px; background: #000; }
 .burger-link span:last-child { font-size: 24px; }
@@ -75,7 +76,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .language-switcher button { min-width: 31px; min-height: 28px; padding: 4px 6px; border: 0; border-radius: 999px; background: transparent; color: var(--deep-brown); font-family: var(--font-body), sans-serif; font-size: 12px; font-weight: 700; line-height: 1; cursor: pointer; transition: background-color .18s ease, color .18s ease, box-shadow .18s ease; }
 .language-switcher button.is-active { background: var(--brown); color: #fff; box-shadow: 0 2px 4px #442b2033; }
 .language-switcher button:focus-visible { outline: 2px solid var(--deep-brown); outline-offset: 2px; }
-.header-actions > .language-switcher { align-self: center; margin-top: 0; }
 .product-header > .language-switcher { position: absolute; right: 4%; }
 .menu-page > .language-switcher { position: absolute; top: 34px; right: 6%; }
 
@@ -172,14 +172,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .home-header .brand-beans { width: 68.9px; height: 72.5px; }
   .home-header .brand-name { width: 80.7px; height: 24.2px; }
   .home-header .brand-caffe { width: 48.9px; height: 11.6px; }
-  .burger-link { left: 3%; top: 50%; width: 72px; }
+  .home-left-actions { left: 3%; gap: 12px; }
+  .burger-link { width: 72px; }
   .burger-mark { width: 52px; height: 27px; margin-bottom: 7px; }
   .burger-mark span { height: 4px; }
   .burger-link span:last-child { font-size: 16px; }
   .header-actions { right: 3%; top: 50%; gap: 6px; }
   .header-icon-link, .header-icon-link.account { min-width: 64px; font-size: 15px; }
   .header-icon-link svg, .header-icon-link.account svg { width: 42px; height: 42px; }
-  .header-actions > .language-switcher { margin-top: 0; }
   .compact-title-side { gap: 8px; }
   .compact-title-side .language-switcher button { min-width: 32px; min-height: 29px; }
   .product-grid { gap: 16px; }
@@ -198,15 +198,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .home-header .brand-beans { width: 45.9px; height: 48.4px; }
   .home-header .brand-name { width: 53.8px; height: 16.1px; }
   .home-header .brand-caffe { width: 32.6px; height: 7.7px; }
-  .burger-link { top: 50%; left: 12px; width: 56px; }
+  .home-left-actions { left: 12px; gap: 6px; }
+  .burger-link { width: 56px; }
   .burger-mark { width: 42px; height: 22px; margin-bottom: 4px; }
   .burger-mark span { height: 4px; }
   .burger-link span:last-child { font-size: 12px; }
   .header-actions { top: 50%; right: 8px; gap: 0; }
   .header-icon-link, .header-icon-link.account { min-width: 47px; font-size: 11px; }
   .header-icon-link svg, .header-icon-link.account svg { width: 34px; height: 34px; }
-  .header-actions > .language-switcher { margin-top: 0; padding: 3px; }
-  .header-actions > .language-switcher button { min-width: 27px; min-height: 26px; padding: 4px 5px; font-size: 10px; }
   .home-hero { padding-top: 22px; }
   .home-section-title, .about-title { font-size: 68px; }
   .product-grid { grid-template-columns: 1fr; gap: 4px; }
