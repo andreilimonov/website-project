@@ -21,8 +21,8 @@ export function SiteHeader({ title = "" }: { title?: string }) {
     {title ? <h1 className="compact-title display">{t(title)}</h1> : <Brand compact />}
     {title ? <div className="compact-title-side"><Brand compact /><LanguageSwitcher /></div> : <div className="compact-actions">
       <Link href="/koszyk"><UiIcon name="basket" /><span>{t("Koszyk")}</span></Link>
-      <LanguageSwitcher />
       <Link href="/konto"><UiIcon name="account" /><span>{t("Moje konto")}</span></Link>
+      <LanguageSwitcher />
     </div>}
   </header>;
 }
