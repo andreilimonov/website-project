@@ -120,7 +120,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .menu-page { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 40px 6%; }
 .menu-home { position: absolute; top: 42px; left: 42px; display: flex; align-items: center; flex-direction: column; font-size: 20px; }
-.menu-home img { width: 80px; height: 70px; object-fit: contain; }
+.menu-home svg { width: 80px; height: 70px; }
 .menu-links { display: flex; flex-direction: column; align-items: flex-start; gap: 30px; margin-top: 90px; }
 .menu-links a { color: var(--deep-brown); font-size: clamp(42px, 6vw, 96px); line-height: 1.04; }
 .menu-divider { height: 5px; background: var(--deep-brown); width: min(495px, 90%); margin-top: 0; }
@@ -240,7 +240,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .cart-footer { padding-bottom: 28px; }
   .menu-page { display: block; padding: 105px 24px 40px; }
   .menu-home { top: 18px; left: 18px; font-size: 12px; }
-  .menu-home img { width: 48px; height: 42px; }
+  .menu-home svg { width: 48px; height: 42px; }
   .menu-links { gap: 18px; margin-top: 15px; }
   .menu-links a { font-size: 48px; }
   .menu-logo { width: min(76vw, 360px); height: min(76vw, 360px); margin: 32px auto 0; }
