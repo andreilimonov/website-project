@@ -20,9 +20,9 @@ export function SiteHeader({ title = "" }: { title?: string }) {
     <Link className="compact-home" href="/"><UiIcon name="home" /><span>{t("Strona główna")}</span></Link>
     {title ? <h1 className="compact-title display">{t(title)}</h1> : <Brand compact />}
     {title ? <div className="compact-title-side"><Brand compact /><LanguageSwitcher /></div> : <div className="compact-actions">
+      <LanguageSwitcher />
       <Link href="/koszyk"><UiIcon name="basket" /><span>{t("Koszyk")}</span></Link>
       <Link href="/konto"><UiIcon name="account" /><span>{t("Moje konto")}</span></Link>
-      <LanguageSwitcher />
     </div>}
   </header>;
 }
