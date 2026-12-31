@@ -4,11 +4,8 @@ import { useLocale } from "../locale";
 
 export function LanguageSwitcher() {
   const { locale, setLocale, t } = useLocale();
-  return <label className="language-switcher" aria-label={t("Wybierz język")}>
-    <span aria-hidden="true">🌐</span>
-    <select aria-label={t("Wybierz język")} value={locale} onChange={(event) => setLocale(event.target.value as "pl" | "en")}>
-      <option value="pl">PL</option>
-      <option value="en">EN</option>
-    </select>
-  </label>;
+  return <div className="language-switcher" role="group" aria-label={t("Wybierz język")}>
+    <button type="button" className={locale === "pl" ? "is-active" : ""} aria-label={t("Polski")} aria-pressed={locale === "pl"} onClick={() => setLocale("pl")}>PL</button>
+    <button type="button" className={locale === "en" ? "is-active" : ""} aria-label={t("Angielski")} aria-pressed={locale === "en"} onClick={() => setLocale("en")}>EN</button>
+  </div>;
 }
