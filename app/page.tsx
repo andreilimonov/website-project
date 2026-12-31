@@ -7,9 +7,9 @@ import { useLocale } from "./locale";
 
 const coffees = [
   { name: "Guatemala Antigua", slug: "guatemala-antigua", image: "/figma/guatemala.png" },
-  { name: "Colombia Excelso", slug: "colombia-excelso", image: "/figma/colombia-excelso.svg" },
   { name: "Ethiopia Djimmah", slug: "ethiopia-djimmah", image: "/figma/ethiopia.png" },
   { name: "Brazil Santos", slug: "brazil-santos", image: "/figma/brazil.png" },
+  { name: "Colombia Excelso", slug: "colombia-excelso", image: "/figma/colombia-excelso.svg" },
 ];
 
 function Brand() {
