@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Bebas_Neue, Hammersmith_One } from "next/font/google";
+import { PolishValidationMessages } from "./components/polish-validation-messages";
 import "./globals.css";
 
 const display = Bebas_Neue({ variable: "--font-display", weight: "400", subsets: ["latin"] });
@@ -13,7 +14,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="pl" className={display.variable + " " + body.variable}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <PolishValidationMessages />
+      </body>
     </html>
   );
 }
