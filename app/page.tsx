@@ -9,6 +9,7 @@ const coffees = [
   { name: "Guatemala Antigua", slug: "guatemala-antigua", image: "/figma/guatemala.png" },
   { name: "Ethiopia Djimmah", slug: "ethiopia-djimmah", image: "/figma/ethiopia.png" },
   { name: "Brazil Santos", slug: "brazil-santos", image: "/figma/brazil.png" },
+  { name: "Colombia Excelso", slug: "colombia-excelso", image: "/figma/colombia-excelso.svg" },
 ];
 
 function Brand() {
@@ -43,6 +44,7 @@ export default function Home() {
       <div className="product-grid">
         {coffees.map((coffee) => <Link className="product-card" key={coffee.slug} href={"/kawa/" + coffee.slug} aria-label={coffee.name}>
           <img src={coffee.image} alt={coffee.name} />
+          {coffee.slug === "colombia-excelso" && <span className="product-card-label" aria-hidden="true">COLOMBIA<br />EXCELSO</span>}
         </Link>)}
       </div>
     </section>
