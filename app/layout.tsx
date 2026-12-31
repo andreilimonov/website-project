@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bebas_Neue, Hammersmith_One } from "next/font/google";
 import { PolishValidationMessages } from "./components/polish-validation-messages";
+import { LocaleProvider } from "./locale";
 import "./globals.css";
 
 const display = Bebas_Neue({ variable: "--font-display", weight: "400", subsets: ["latin"] });
@@ -15,8 +16,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="pl" className={display.variable + " " + body.variable}>
       <body>
-        {children}
-        <PolishValidationMessages />
+        <LocaleProvider>
+          {children}
+          <PolishValidationMessages />
+        </LocaleProvider>
       </body>
     </html>
   );
