@@ -3,27 +3,40 @@ import { useState } from "react";
 
 export default function AuthForm({ mode }: { mode: "login" | "register" }) {
   const [message, setMessage] = useState("");
+  const [password, setPassword] = useState("");
+  const [repeatPassword, setRepeatPassword] = useState("");
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const email = String(data.get("email") || "");
-    const password = String(data.get("password") || "");
     if (mode === "register") {
+      if (password.length < 8 || !/\p{Lu}/u.test(password) || !/[^\p{L}\p{N}\s]/u.test(password)) {
+        setMessage("Hasło musi mieć co najmniej 8 znaków, jedną wielką literę i jeden znak specjalny.");
+        return;
+      }
+      if (password !== repeatPassword) {
+        setMessage("Hasła nie są takie same. Wpisz w obu polach identyczne hasło.");
+        return;
+      }
       const user = { name: String(data.get("name") || "Imię Nazwisko"), email, password, phone: "", address: "" };
       localStorage.setItem("ferragosto-user", JSON.stringify(user));
       window.location.href = "/konto";
       return;
     }
+    const loginPassword = String(data.get("password") || "");
     const user = JSON.parse(localStorage.getItem("ferragosto-user") || "null") as { email?: string; password?: string } | null;
-    if (user && user.email === email && user.password === password) window.location.href = "/konto";
+    if (user && user.email === email && user.password === loginPassword) window.location.href = "/konto";
     else setMessage("Email lub hasło są nieprawidłowe.");
   }
-  return <form className="form-grid" onSubmit={submit}>
+  return <form className="form-grid auth-form" onSubmit={submit}>
     {mode === "register" && <input name="name" required placeholder="Imię i nazwisko" />}
     <input name="email" required type="email" placeholder="Email" />
-    <input name="password" required type="password" placeholder="Hasło" />
-    {mode === "register" && <input name="password-repeat" required type="password" placeholder="Powtórz hasło" />}
-    {message && <p role="alert">{message}</p>}
+    <input name="password" required type="password" autoComplete={mode === "register" ? "new-password" : "current-password"} placeholder="Hasło" value={mode === "register" ? password : undefined} onChange={mode === "register" ? (event) => { setPassword(event.target.value); setMessage(""); } : undefined} />
+    {mode === "register" && <>
+      <p className="auth-password-hint">Co najmniej 8 znaków, wielka litera i znak specjalny (np. !, @, #).</p>
+      <input name="password-repeat" required type="password" autoComplete="new-password" placeholder="Powtórz hasło" value={repeatPassword} onChange={(event) => { setRepeatPassword(event.target.value); setMessage(""); }} />
+    </>}
+    {message && <p className="auth-form-error" role="alert">{message}</p>}
     <button className="primary-button" type="submit">{mode === "login" ? "Zaloguj się" : "Zarejestruj się"}</button>
   </form>;
 }
