@@ -42,7 +42,7 @@ export default function Home() {
     <section className="home-hero site-width" id="kawa">
       <h1 className="home-section-title display">{t("KAWA")}</h1>
       <div className="product-grid">
-        {coffees.map((coffee) => <Link className="product-card" key={coffee.slug} href={"/kawa/" + coffee.slug} aria-label={coffee.name}>
+        {coffees.map((coffee) => <Link className={"product-card" + (coffee.slug === "colombia-excelso" ? " product-card-colombia" : "")} key={coffee.slug} href={"/kawa/" + coffee.slug} aria-label={coffee.name}>
           <img src={coffee.image} alt={coffee.name} />
           {coffee.slug === "colombia-excelso" && <span className="product-card-label" aria-hidden="true">COLOMBIA<br />EXCELSO</span>}
         </Link>)}
