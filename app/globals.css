@@ -32,8 +32,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .home-header .brand-mark { position: absolute; left: 50%; top: 46px; transform: translateX(-50%); }
 .header-actions { display: flex; align-items: flex-start; gap: 14px; position: absolute; right: 4.7%; top: 62px; }
 .header-icon-link { display: flex; align-items: center; flex-direction: column; min-width: 164px; font-size: 32px; line-height: 1.05; text-align: center; }
-.header-icon-link svg { width: 105px; height: 98px; }
-.header-icon-link.account svg { width: 84px; height: 85px; }
+.header-icon-link svg { display: block; width: 105px; height: 98px; }
+.header-icon-link.account svg { width: 84px; height: 98px; }
 .header-icon-link.account { min-width: 175px; }
 
 .home-hero { padding-top: 40px; }
