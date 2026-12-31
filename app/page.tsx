@@ -29,9 +29,9 @@ export default function Home() {
         </Link>
         <Brand />
         <div className="header-actions">
+          <LanguageSwitcher />
           <Link className="header-icon-link" href="/koszyk"><UiIcon name="basket" /><span>{t("Koszyk")}</span></Link>
           <Link className="header-icon-link account" href="/konto"><UiIcon name="account" /><span>{t("Moje konto")}</span></Link>
-          <LanguageSwitcher />
         </div>
       </div>
     </header>
