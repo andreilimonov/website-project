@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { priceForSize, type Coffee } from "../lib-products";
 import { UiIcon } from "./ui-icon";
 import { readCart, saveCart } from "../cart-storage";
+import { readReviews, type CoffeeReview } from "../review-storage";
 
 export default function ProductClient({ coffee }: { coffee: Coffee }) {
   const [size, setSize] = useState("250 g");
@@ -12,12 +13,15 @@ export default function ProductClient({ coffee }: { coffee: Coffee }) {
   const [quantity, setQuantity] = useState(1);
   const [message, setMessage] = useState("");
   const [grindHelpOpen, setGrindHelpOpen] = useState(false);
+  const [reviews, setReviews] = useState<CoffeeReview[]>([]);
   const displayedPrice = priceForSize(coffee, size);
   const grindHelp = grind === "Kawa ziarnista"
     ? "Całe ziarna. Zmiel je tuż przed parzeniem, aby kawa zachowała świeżość i aromat."
     : grind === "Mielona pod espresso"
       ? "Drobny przemiał do ekspresu ciśnieniowego i kawiarki."
       : "Średni przemiał do metod przelewowych, takich jak drip i Chemex.";
+
+  useEffect(() => { setReviews(readReviews(coffee.slug)); }, [coffee.slug]);
 
   function addToCart() {
     const existing = readCart();
@@ -55,8 +59,9 @@ export default function ProductClient({ coffee }: { coffee: Coffee }) {
       <p><strong>Skład:</strong><br />100% Arabica — {coffee.region}</p>
       <p><strong>Rekomendowane metody parzenia:</strong><br />espresso · kawiarka · drip · chemex · french press</p>
     </section>
-    <section className="reviews-heading"><strong>Opinie:</strong><span>Średnia ocena: <b>5</b> <span className="stars">★★★★★</span></span></section>
-    <section className="review-card"><UiIcon name="account" /><div><strong>IMIĘ UŻYTKOWNIKA</strong><p>Super kawa! Bardzo wyrazisty smak!</p><Link className="outline-button" href="/opinia">Zobacz wszystkie &gt;</Link></div></section>
+    <section className="reviews-heading"><strong>Opinie ({reviews.length}):</strong><span>Średnia ocena: <b>{reviews.length ? (reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length).toFixed(1) : "—"}</b>{reviews.length > 0 && <span className="stars">{"★".repeat(Math.round(reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length))}</span>}</span></section>
+    <div className="review-list">{reviews.length ? reviews.map((review) => <article className="review-card" key={review.id}><UiIcon name="account" /><div><div className="review-card-heading"><strong>{review.author}</strong><time dateTime={review.createdAt}>{new Intl.DateTimeFormat("pl-PL", { day: "numeric", month: "long", year: "numeric" }).format(new Date(review.createdAt))}</time></div><div className="stars" aria-label={`Ocena: ${review.rating} na 5`}>{"★".repeat(review.rating)}{"☆".repeat(5 - review.rating)}</div><p>{review.text}</p></div></article>) : <p className="no-reviews">Brak opinii o tej kawie. Dodaj pierwszą!</p>}</div>
+    <div className="review-actions"><Link className="outline-button" href={`/opinia?coffee=${coffee.slug}`}>Dodaj opinię</Link></div>
     <nav className="product-next"><Link href="/">‹</Link><Link href="/kawa/ethiopia-djimmah">›</Link></nav>
   </>;
 }

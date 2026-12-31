@@ -99,6 +99,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .reviews-heading { border-top: 1px solid #bbb; margin-top: 42px; padding: 20px 20px; display: flex; align-items: center; justify-content: space-between; font-size: 24px; }
 .review-card { border-top: 1px solid #bbb; border-bottom: 1px solid #bbb; padding: 24px; display: grid; grid-template-columns: 84px 1fr; gap: 24px; }
 .review-card svg { width: 84px; height: 84px; }
+.review-card-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.review-card-heading time { color: #777; font-size: 14px; }
+.review-card .stars { display: block; margin-top: 5px; }
+.review-card p { margin: 10px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.no-reviews { margin: 0; padding: 24px; color: #666; }
+.review-actions { display: flex; justify-content: flex-end; padding: 8px 24px 24px; }
 .stars { color: #f3c928; font-size: 30px; letter-spacing: 5px; }
 
 .cart-row { min-height: 190px; border-bottom: 1px solid #aaa; display: grid; grid-template-columns: 92px 164px 1.5fr 1.4fr 1fr 1.2fr; align-items: center; gap: 26px; padding: 18px 3.8%; }
@@ -128,6 +134,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .simple-page h1 { font-size: 72px; margin: 0 0 36px; }
 .form-grid { display: grid; gap: 18px; }
 .form-grid input, .form-grid textarea { width: 100%; padding: 17px 20px; border: 1px solid #aaa; border-radius: 8px; font-size: 20px; }
+.form-grid select { width: 100%; min-height: 56px; padding: 12px 16px; border: 1px solid #aaa; border-radius: 8px; background: #fff; font-size: 18px; }
+.review-form label { display: grid; gap: 8px; font-size: 18px; }
+.review-form .primary-button { justify-self: start; }
+.review-success h2 { color: var(--brown); }
+.review-success .primary-button { display: inline-block; margin-top: 10px; text-decoration: none; }
 .form-grid textarea { min-height: 130px; }
 .account-grid { display: grid; grid-template-columns: 1fr 2fr; font-size: 24px; }
 .account-grid div { border-bottom: 1px solid #bbb; padding: 15px 0; }
@@ -211,6 +222,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .stars { font-size: 22px; letter-spacing: 1px; }
   .review-card { padding: 16px; grid-template-columns: 52px 1fr; gap: 12px; font-size: 14px; }
   .review-card svg { width: 52px; height: 52px; }
+  .review-card-heading { align-items: flex-start; flex-direction: column; gap: 3px; }
+  .review-card-heading time { font-size: 12px; }
+  .review-actions { padding: 8px 16px 18px; }
   .cart-row { grid-template-columns: 32px 74px 1fr; min-height: 130px; gap: 10px; padding: 14px 12px; }
   .cart-check { width: 30px; height: 30px; }
   .cart-image { width: 74px; height: 88px; border-radius: 16px; }
