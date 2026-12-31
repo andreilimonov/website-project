@@ -47,7 +47,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .about-copy { font-size: 38px; line-height: 1.18; text-align: justify; }
 .about-intro { margin: 0 12px 88px 300px; min-height: 280px; }
 .about-photo-one { position: absolute; left: 0; top: 169px; width: 257px; height: 348px; object-fit: cover; box-shadow: 0 4px 15px #0000009c; }
-.about-copy-middle { max-width: 1281px; margin: 0 0 88px; }
+.about-copy-middle { max-width: 1281px; margin: 0 300px 88px 0; }
 .about-photo-two { position: absolute; right: 16px; top: 533px; width: 257px; height: 348px; object-fit: cover; box-shadow: 0 4px 15px #0000009c; }
 .about-copy-last { margin: 0; }
 .contact-section { padding-top: 10px; padding-bottom: 120px; }
