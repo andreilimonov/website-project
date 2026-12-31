@@ -10,12 +10,12 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
     const data = new FormData(event.currentTarget);
     const email = String(data.get("email") || "");
     if (mode === "register") {
-      if (password.length < 8 || !/\p{Lu}/u.test(password) || !/[^\p{L}\p{N}\s]/u.test(password)) {
-        setMessage("Hasło musi mieć co najmniej 8 znaków, jedną wielką literę i jeden znak specjalny.");
+      if (password !== repeatPassword) {
+        setMessage("Nieprawidłowe hasło. Wpisz takie samo hasło jak w pierwszym polu.");
         return;
       }
-      if (password !== repeatPassword) {
-        setMessage("Hasła nie są takie same. Wpisz w obu polach identyczne hasło.");
+      if (password.length < 8 || !/\p{Lu}/u.test(password) || !/[^\p{L}\p{N}\s]/u.test(password)) {
+        setMessage("Hasło musi mieć co najmniej 8 znaków, jedną wielką literę i jeden znak specjalny.");
         return;
       }
       const user = { name: String(data.get("name") || "Imię Nazwisko"), email, password, phone: "", address: "" };
