@@ -43,13 +43,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .product-card { min-height: 706px; display: flex; align-items: center; justify-content: center; }
 .product-card img { width: min(100%, 379px); aspect-ratio: 379 / 593; object-fit: cover; border-radius: 40px; box-shadow: 0 4px 15px #00000080; transition: transform .22s ease; }
 .product-card:hover img { transform: scale(1.025); }
-.about-section { position: relative; margin-top: 105px; min-height: 1066px; }
-.about-title { margin: 0 0 90px; text-align: center; font-size: 128px; line-height: .95; font-weight: 400; }
-.about-copy { font-size: 38px; line-height: 1.18; text-align: justify; }
-.about-intro { margin: 0 12px 88px 300px; min-height: 280px; }
-.about-photo-one { position: absolute; left: 0; top: 169px; width: 257px; height: 348px; object-fit: cover; box-shadow: 0 4px 15px #0000009c; }
-.about-copy-middle { max-width: 1281px; margin: 0 300px 88px 0; }
-.about-photo-two { position: absolute; right: 16px; top: 533px; width: 257px; height: 348px; object-fit: cover; box-shadow: 0 4px 15px #0000009c; }
+.about-section { max-width: 1250px; margin: 105px auto 0; min-height: 0; padding-bottom: 120px; }
+.about-title { margin: 0 0 56px; text-align: center; font-size: 128px; line-height: .95; font-weight: 400; }
+.about-copy { font-size: 38px; line-height: 1.45; text-align: left; }
+.about-intro { margin: 0 0 32px; }
+.about-copy-middle { margin: 0 0 32px; }
 .about-copy-last { margin: 0; }
 .contact-section { padding-top: 10px; padding-bottom: 120px; }
 .contact-title { margin-bottom: 105px; }
@@ -213,14 +211,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .product-grid { grid-template-columns: 1fr; gap: 4px; }
   .product-card { min-height: 0; padding: 12px 4px 28px; }
   .product-card img { width: min(72vw, 300px); border-radius: 28px; }
-  .about-section { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); column-gap: 18px; row-gap: 24px; margin-top: 40px; min-height: 0; padding-bottom: 60px; }
-  .about-title { grid-column: 1 / -1; margin: 0; }
+  .about-section { display: block; width: min(100% - 32px, 1250px); margin-top: 40px; min-height: 0; padding-bottom: 60px; }
+  .about-title { margin: 0 0 26px; }
   .about-copy { font-size: 18px; line-height: 1.45; text-align: left; }
-  .about-intro { grid-column: 2; grid-row: 2; margin: 0; min-height: 0; }
-  .about-photo-one { position: static; grid-column: 1; grid-row: 2; width: 100%; height: auto; aspect-ratio: 257 / 348; object-fit: cover; }
-  .about-photo-two { position: static; grid-column: 2; grid-row: 3; float: none; width: 100%; height: auto; aspect-ratio: 257 / 348; margin: 0; }
-  .about-copy-middle { grid-column: 1; grid-row: 3; margin: 0; }
-  .about-copy-last { grid-column: 1 / -1; grid-row: 4; clear: none; }
+  .about-intro, .about-copy-middle { margin: 0 0 20px; }
   .contact-section { padding-top: 40px; padding-bottom: 55px; }
   .contact-title { margin-bottom: 42px; }
   .contact-row { font-size: 20px; margin-bottom: 22px; overflow-wrap: anywhere; }
