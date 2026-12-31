@@ -20,4 +20,4 @@ export function SiteHeader({ title = "" }: { title?: string }) {
   </header>;
 }
 
-export function ProductHeader() { return <header className="compact-header product-header"><Brand compact /></header>; }
+export function ProductHeader() { return <header className="compact-header product-header"><Link className="product-back" href="/" aria-label="Wróć na stronę główną"><span aria-hidden="true">←</span></Link><Brand compact /></header>; }

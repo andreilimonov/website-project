@@ -2,23 +2,26 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { coffees, priceForSize } from "../lib-products";
-
-type Item = { slug: string; size: string; grind: string; quantity: number };
-const demo: Item[] = [
-  { slug: "guatemala-antigua", size: "250 g", grind: "Mielona pod espresso", quantity: 1 },
-  { slug: "ethiopia-djimmah", size: "250 g", grind: "Mielona pod przelew", quantity: 1 },
-  { slug: "brazil-santos", size: "250 g", grind: "Kawa ziarnista", quantity: 1 },
-];
+import { CART_CHANGE_EVENT, readCart, saveCart, type CartItem } from "../cart-storage";
 
 export default function CartClient() {
-  const [items, setItems] = useState<Item[]>([]);
+  const [items, setItems] = useState<CartItem[]>([]);
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    const saved = localStorage.getItem("ferragosto-cart");
-    setItems(saved ? JSON.parse(saved) as Item[] : demo);
+    const refresh = (event: Event) => {
+      if (event instanceof CustomEvent) setItems(event.detail as CartItem[]);
+      else setItems(readCart());
+    };
+    setItems(readCart());
     setReady(true);
+    window.addEventListener(CART_CHANGE_EVENT, refresh);
+    window.addEventListener("storage", refresh);
+    return () => {
+      window.removeEventListener(CART_CHANGE_EVENT, refresh);
+      window.removeEventListener("storage", refresh);
+    };
   }, []);
-  useEffect(() => { if (ready) localStorage.setItem("ferragosto-cart", JSON.stringify(items)); }, [items, ready]);
+  useEffect(() => { if (ready) saveCart(items); }, [items, ready]);
   const total = useMemo(() => items.reduce((sum, item) => {
     const coffee = coffees.find((entry) => entry.slug === item.slug);
     return sum + (coffee ? priceForSize(coffee, item.size) : 0) * item.quantity;
@@ -27,6 +30,7 @@ export default function CartClient() {
     setItems((current) => current.map((item, i) => i === index ? { ...item, quantity: Math.max(0, item.quantity + diff) } : item).filter((item) => item.quantity > 0));
   }
   if (!ready) return null;
+  if (!items.length) return <section className="empty-cart"><p>Twój koszyk jest pusty.</p><a className="primary-button" href="/">Wybierz kawę</a></section>;
   return <>
     {items.map((item, index) => {
       const coffee = coffees.find((entry) => entry.slug === item.slug) ?? coffees[0];
