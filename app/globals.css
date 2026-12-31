@@ -120,7 +120,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .menu-page { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 120px 6% 40px; }
 .menu-home { position: absolute; top: 42px; left: 42px; display: flex; align-items: center; flex-direction: column; font-size: 20px; }
-.menu-home span { position: relative; left: 54px; white-space: nowrap; }
+.menu-home span { position: relative; left: 38px; white-space: nowrap; }
 .menu-home svg { width: 80px; height: 70px; }
 .menu-links { display: flex; flex-direction: column; align-items: flex-start; gap: 30px; margin-top: 0; }
 .menu-links a { color: var(--deep-brown); font-size: clamp(42px, 6vw, 96px); line-height: 1.04; }
