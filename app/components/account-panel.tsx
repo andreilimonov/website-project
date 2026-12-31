@@ -1,11 +1,13 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useLocale } from "../locale";
 
 type User = { name: string; email: string; phone?: string; address?: string };
 const fallback: User = { name: "", email: "", phone: "", address: "" };
 
 export default function AccountPanel() {
+  const { t } = useLocale();
   const [user, setUser] = useState(fallback);
   const [saved, setSaved] = useState(false);
 
@@ -29,24 +31,24 @@ export default function AccountPanel() {
   }
 
   return <>
-    <h1 className="display">{user.name || "Imię Nazwisko"}</h1>
+    <h1 className="display">{user.name || t("Imię Nazwisko")}</h1>
     <form className="account-form" onSubmit={save}>
       <div className="account-grid">
-        <label htmlFor="account-name">Imię Nazwisko:</label>
-        <div><input id="account-name" className="account-input" name="name" autoComplete="name" placeholder="Wpisz imię i nazwisko" value={user.name} onChange={(event) => { setUser({ ...user, name: event.target.value }); setSaved(false); }} /></div>
-        <label htmlFor="account-email">Email:</label>
-        <div><input id="account-email" className="account-input" name="email" type="email" autoComplete="email" placeholder="Wpisz adres email" value={user.email} onChange={(event) => { setUser({ ...user, email: event.target.value }); setSaved(false); }} /></div>
-        <label htmlFor="account-phone">Numer telefonu:</label>
+        <label htmlFor="account-name">{t("Imię Nazwisko:")}</label>
+        <div><input id="account-name" className="account-input" name="name" autoComplete="name" placeholder={t("Wpisz imię i nazwisko")} value={user.name} onChange={(event) => { setUser({ ...user, name: event.target.value }); setSaved(false); }} /></div>
+        <label htmlFor="account-email">{t("Email")}:</label>
+        <div><input id="account-email" className="account-input" name="email" type="email" autoComplete="email" placeholder={t("Wpisz adres email")} value={user.email} onChange={(event) => { setUser({ ...user, email: event.target.value }); setSaved(false); }} /></div>
+        <label htmlFor="account-phone">{t("Numer telefonu")}:</label>
         <div><input id="account-phone" className="account-input" name="phone" type="tel" autoComplete="tel" placeholder="+48 000 000 000" value={user.phone || ""} onChange={(event) => { setUser({ ...user, phone: event.target.value }); setSaved(false); }} /></div>
-        <label htmlFor="account-address">Adres:</label>
-        <div><input id="account-address" className="account-input" name="address" autoComplete="street-address" placeholder="Wpisz adres zamieszkania" value={user.address || ""} onChange={(event) => { setUser({ ...user, address: event.target.value }); setSaved(false); }} /></div>
+        <label htmlFor="account-address">{t("Adres")}:</label>
+        <div><input id="account-address" className="account-input" name="address" autoComplete="street-address" placeholder={t("Wpisz adres zamieszkania")} value={user.address || ""} onChange={(event) => { setUser({ ...user, address: event.target.value }); setSaved(false); }} /></div>
       </div>
       <div className="account-actions">
-        <button className="primary-button" type="submit">Zapisz dane</button>
-        {saved && <span className="account-saved" role="status">Zapisano</span>}
-        <Link className="account-action-link" href="/zamowienia">Moje zamówienia</Link>
-        <Link className="account-action-link" href="/konto/edycja">Edytuj konto</Link>
-        <Link className="account-action-link" href="/logowanie">Wyloguj</Link>
+        <button className="primary-button" type="submit">{t("Zapisz dane")}</button>
+        {saved && <span className="account-saved" role="status">{t("Zapisano")}</span>}
+        <Link className="account-action-link" href="/zamowienia">{t("Moje zamówienia")}</Link>
+        <Link className="account-action-link" href="/konto/edycja">{t("Edytuj konto")}</Link>
+        <Link className="account-action-link" href="/logowanie">{t("Wyloguj")}</Link>
       </div>
     </form>
   </>;
