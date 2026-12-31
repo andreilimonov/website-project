@@ -118,7 +118,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .cart-summary strong { font-family: var(--font-display), Impact, sans-serif; font-size: 72px; font-weight: 400; }
 .cart-footer { display: flex; justify-content: center; padding: 25px 20px 55px; }
 
-.menu-page { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 40px 6%; }
+.menu-page { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 120px 6% 40px; }
 .menu-home { position: absolute; top: 42px; left: 42px; display: flex; align-items: center; flex-direction: column; font-size: 20px; }
 .menu-home svg { width: 80px; height: 70px; }
 .menu-links { display: flex; flex-direction: column; align-items: flex-start; gap: 30px; margin-top: 0; }
