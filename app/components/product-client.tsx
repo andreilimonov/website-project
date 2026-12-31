@@ -46,7 +46,7 @@ export default function ProductClient({ coffee }: { coffee: Coffee }) {
         <p>{t(coffee.description)}</p>
         <div className="product-order">
           <label>{t("Rozmiar")}<select value={size} onChange={(e) => setSize(e.target.value)}><option>250 g</option><option>500 g</option><option>1000 g</option></select></label>
-          <label className="grind-field"><span className="grind-label">{t("Mielenie")}<button type="button" className="grind-help-button" aria-label={t("Informacje o wyborze mielenia")} aria-expanded={grindHelpOpen} aria-controls="grind-help" onClick={() => setGrindHelpOpen((open) => !open)}>?</button></span><select value={grind} onChange={(e) => setGrind(e.target.value)}><option>Kawa ziarnista</option><option>Mielona pod espresso</option><option>Mielona pod przelew</option></select>{grindHelpOpen && <span className="grind-help-text" id="grind-help" role="status">{t(grindHelp)}</span>}</label>
+          <label className="grind-field"><span className="grind-label">{t("Mielenie")}<button type="button" className="grind-help-button" aria-label={t("Informacje o wyborze mielenia")} aria-expanded={grindHelpOpen} aria-controls="grind-help" onClick={() => setGrindHelpOpen((open) => !open)}>?</button></span><select value={grind} onChange={(e) => setGrind(e.target.value)}><option value="Kawa ziarnista">{t("Kawa ziarnista")}</option><option value="Mielona pod espresso">{t("Mielona pod espresso")}</option><option value="Mielona pod przelew">{t("Mielona pod przelew")}</option></select>{grindHelpOpen && <span className="grind-help-text" id="grind-help" role="status">{t(grindHelp)}</span>}</label>
           <strong className="product-price">{displayedPrice} {t("ZŁ")}</strong>
         </div>
         <div className="buy-row">
