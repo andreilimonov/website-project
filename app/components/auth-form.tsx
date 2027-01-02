@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { useLocale } from "../locale";
 
 export default function AuthForm({ mode }: { mode: "login" | "register" }) {
@@ -7,6 +8,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
   const [message, setMessage] = useState("");
   const [password, setPassword] = useState("");
   const [repeatPassword, setRepeatPassword] = useState("");
+  const [recoveryEmail, setRecoveryEmail] = useState("");
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
@@ -28,7 +30,10 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
     const loginPassword = String(data.get("password") || "");
     const user = JSON.parse(localStorage.getItem("ferragosto-user") || "null") as { email?: string; password?: string } | null;
     if (user && user.email === email && user.password === loginPassword) window.location.href = "/konto";
-    else setMessage(t("Email lub hasło są nieprawidłowe."));
+    else {
+      setRecoveryEmail(email);
+      setMessage(t("Email lub hasło są nieprawidłowe."));
+    }
   }
   return <form className="form-grid auth-form" onSubmit={submit}>
     {mode === "register" && <input name="name" required placeholder={t("Imię i nazwisko")} />}
@@ -39,6 +44,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
       <input name="password-repeat" required type="password" autoComplete="new-password" placeholder={t("Powtórz hasło")} value={repeatPassword} onChange={(event) => { setRepeatPassword(event.target.value); setMessage(""); }} />
     </>}
     {message && <p className="auth-form-error" role="alert">{message}</p>}
+    {mode === "login" && message && <Link className="password-recovery-link" href="/odzyskiwanie-hasla">{t("Nie pamiętasz hasła? Odzyskaj je przez e-mail")}</Link>}
     <button className="primary-button" type="submit">{t(mode === "login" ? "Zaloguj się" : "Zarejestruj się")}</button>
   </form>;
 }
