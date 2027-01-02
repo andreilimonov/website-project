@@ -75,6 +75,7 @@ const english: Record<string, string> = {
   "Pozostajesz zalogowany na stronie.": "You will stay logged in.",
   "Przejdź do konta": "Go to my account",
   "Wróć do logowania": "Back to log in",
+  "Kod": "Code",
   "Krok": "Step",
   "z 3": "of 3",
   "Email": "Email",
