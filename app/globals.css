@@ -284,6 +284,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .menu-links a { font-size: 48px; }
   .menu-logo { width: min(76vw, 360px); height: min(76vw, 360px); margin: 32px auto 0; transform: none; }
   .simple-page { margin: 34px auto; padding: 0 18px; }
+  .order-detail-page h1 { margin-bottom: 28px; }
+  .order-detail-item { padding: 15px 0; font-size: 18px; }
+  .order-review-button { width: 100%; margin-top: 24px; }
   .simple-page h1 { font-size: 52px; }
   .account-grid { grid-template-columns: 1fr; font-size: 18px; }
   .account-actions { gap: 14px; }
@@ -300,6 +303,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .checkout-form h2 { margin: 25px 0 2px; color: var(--brown); }
 .order-card { border: 1px solid #bbb; border-radius: 12px; padding: 24px; font-size: 20px; }
 @media (max-width: 700px) { .order-card { font-size: 16px; } }
+.order-detail-page { max-width: 1060px; }
+.order-detail-page h1 { margin: 0 0 48px; }
+.order-detail-items { border-top: 1px solid #d5cfca; }
+.order-detail-item { margin: 0; padding: 20px 0; border-bottom: 1px solid #d5cfca; font-size: clamp(20px, 2.4vw, 36px); line-height: 1.3; }
+.order-review-button { display: flex; width: fit-content; margin-top: 36px; text-decoration: none; line-height: 1.2; }
 @media (max-width: 1000px) and (min-width: 701px) {
   .cart-row { grid-template-columns: 40px 80px minmax(110px, 1fr) minmax(160px, 1.2fr) minmax(100px, .8fr) 70px; gap: 10px; padding-inline: 18px; }
   .cart-image { width: 80px; height: 100px; }
